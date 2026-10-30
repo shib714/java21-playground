@@ -5,7 +5,7 @@
 	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
 	<modelVersion>4.0.0</modelVersion>
 
-	<groupId>com.example.java21.playground</groupId>
+	<groupId>com.example</groupId>
 	<artifactId>java21-playground</artifactId>
 	<version>1.0-SNAPSHOT</version>
 
@@ -21,7 +21,7 @@
 		<maven.compiler.release>21</maven.compiler.release>
 		<junit.version>5.11.4</junit.version>
 		<mockito.version>5.15.2</mockito.version>
-		<jackson.version>2.18.3</jackson.version>
+		<jackson.version>2.18.12</jackson.version>
 		<assertj.version>3.27.3</assertj.version>
 
 	</properties>
@@ -83,7 +83,6 @@
 					<groupId>org.apache.maven.plugins</groupId>
 					<artifactId>maven-enforcer-plugin</artifactId>
 					<version>3.5.0</version>
-
 					<executions>
 						<execution>
 							<id>enforce-java</id>
@@ -101,9 +100,6 @@
 						</execution>
 					</executions>
 				</plugin>
-				<!-- clean lifecycle, see
-				https://maven.apache.org/ref/current/maven-core/lifecycles.html#clean_Lifecycle -->
-
 				<plugin>
 					<artifactId>maven-compiler-plugin</artifactId>
 					<version>3.13.0</version>
