@@ -1,13 +1,5 @@
 package com.example.playground;
 
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertInstanceOf;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.anyString;
-import static org.mockito.ArgumentMatchers.eq;
-import static org.mockito.Mockito.when;
-
 import java.io.IOException;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -15,13 +7,19 @@ import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Map;
 
-import org.junit.jupiter.api.Disabled;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertInstanceOf;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentMatchers;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
+import static org.mockito.Mockito.when;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import com.example.model.AstroResponse;
@@ -82,7 +80,7 @@ public class AstroDataServiceTest {
 		assertEquals(expected, success.astronautsByCraft());
 	}
 	//
-	@Disabled
+	//@Disabled
 	@Test()
 	@DisplayName("Non-200 Response")
 	void shouldReturnFailureWhenApiReturnsErrorStatus() throws Exception {
@@ -90,7 +88,7 @@ public class AstroDataServiceTest {
 	    // Arrange
 	    when(httpClient.send(
 	            any(HttpRequest.class),
-	            any(HttpResponse.BodyHandler.class)))
+	            ArgumentMatchers.<HttpResponse.BodyHandler<String>>any()))
 	            .thenReturn(httpResponse);
 
 	    when(httpResponse.statusCode())
@@ -105,7 +103,7 @@ public class AstroDataServiceTest {
 	    Result.Failure failure = (Result.Failure) result;
 
 	    assertEquals(
-	            "HTTP error: 500",
+	            "Failed to fetch data. HTTP status code: 500",
 	            failure.error());
 	}
 
@@ -117,7 +115,7 @@ public class AstroDataServiceTest {
 	    // Arrange
 	    when(httpClient.send(
 	            any(HttpRequest.class),
-	            any(HttpResponse.BodyHandler.class)))
+	            ArgumentMatchers.<HttpResponse.BodyHandler<String>>any()))
 	            .thenThrow(new IOException("Connection failed"));
 
 	    // Act
@@ -141,7 +139,7 @@ public class AstroDataServiceTest {
 	    // Arrange
 	    when(httpClient.send(
 	            any(HttpRequest.class),
-	            any(HttpResponse.BodyHandler.class)))
+	            ArgumentMatchers.<HttpResponse.BodyHandler<String>>any()))
 	            .thenReturn(httpResponse);
 
 	    when(httpResponse.statusCode()).thenReturn(200);
