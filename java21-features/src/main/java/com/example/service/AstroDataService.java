@@ -1,5 +1,6 @@
 package com.example.service;
 
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
@@ -18,29 +19,35 @@ public class AstroDataService {
 	// http://open-notify.org/Open-Notify-API/People-In-Space/
 	private static final String API_URL = "http://api.open-notify.org/astros.json";
 
-	private final ObjectMapper objMapper = new ObjectMapper();
+	private final HttpClient httpClient ;
+
+	private final ObjectMapper objMapper ;
+
+	public AstroDataService(HttpClient httpClient, ObjectMapper objMapper) {
+		this.httpClient = httpClient;
+		this.objMapper = objMapper;
+	}
 
 	public Result fetchAndProcessData() {
-
-		try (var client = HttpClient.newHttpClient()) {
-			var request = HttpRequest.newBuilder().uri(URI.create(API_URL)).header("Accept", "application/json")
+		try {
+			HttpRequest request = HttpRequest.newBuilder()
+					.uri(URI.create(API_URL))
+					.GET()
 					.build();
-			HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 
-			if (response.statusCode() != 200) {
-				return new Result.Failure("HTTP error: " + response.statusCode());
+			HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+
+			if(response.statusCode() != 200) {				
+				return new Result.Failure("Failed to fetch data. HTTP status code: " + response.statusCode());
 			}
 			AstroResponse astroResponse = objMapper.readValue(response.body(), AstroResponse.class);
-
-			Map<String, List<String>> astronautsByCraft = 
-					astroResponse.people().stream().collect(
-							Collectors.groupingBy(Astronaut::craft, Collectors.mapping(Astronaut::name, Collectors.toList())));
-
-			return new Result.Success(astronautsByCraft);
-			
-		} catch (Exception ex) {
-			return new Result.Failure("Error processing data: " + ex.getMessage());
-
+			Map<String, List<String>> astronautsByCraft = astroResponse.people().stream()
+						.collect(Collectors.groupingBy(Astronaut::craft,
+								Collectors.mapping(Astronaut::name, Collectors.toList())));
+				return new Result.Success(astronautsByCraft);
+			 
+		} catch (IOException | InterruptedException e) {
+			return new Result.Failure("Exception occurred: " + e.getMessage());
 		}
 	}
 
@@ -53,12 +60,12 @@ public class AstroDataService {
 		});
 	}
 
-	public static void main(String[] args) {
-		var processor = new AstroDataService();
-		Result result = processor.fetchAndProcessData();
-		switch (result) {
-			case Result.Success success -> processor.printResults(success.astronautsByCraft());
-			case Result.Failure failure -> System.out.println("Error: " + failure.error());
-		}
-	}
+	// public static void main(String[] args) {
+	// 	var processor = new AstroDataService();
+	// 	Result result = processor.fetchAndProcessData();
+	// 	switch (result) {
+	// 		case Result.Success success -> processor.printResults(success.astronautsByCraft());
+	// 		case Result.Failure failure -> System.out.println("Error: " + failure.error());
+	// 	}
+	// }
 }
