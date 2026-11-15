@@ -6,6 +6,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertInstanceOf;
@@ -32,6 +33,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 @ExtendWith(MockitoExtension.class)
 public class AstroDataServiceTest {
 
+	private Logger logger = Logger.getLogger(AstroDataServiceTest.class.getName());
+
 	@Mock
 	private HttpClient httpClient;
 
@@ -47,7 +50,7 @@ public class AstroDataServiceTest {
 	@Test
 	@DisplayName("Success")
 	void shouldReturnSuccessWhenApiReturnsValidData() throws Exception {
-
+		logger.info("Running test: shouldReturnSuccessWhenApiReturnsValidData");
 		// Arrange
 		AstroResponse astroResponse = new AstroResponse(List.of(
 				new Astronaut("John", "ISS"),
@@ -78,6 +81,7 @@ public class AstroDataServiceTest {
 		Map<String, List<String>> expected = Map.of("ISS", List.of("John", "Jane"));
 
 		assertEquals(expected, success.astronautsByCraft());
+		logger.info("Test passed: shouldReturnSuccessWhenApiReturnsValidData");
 	}
 	//
 	//@Disabled

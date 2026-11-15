@@ -7,6 +7,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Logger;
 import java.util.stream.Collectors;
 
 import com.example.model.AstroResponse;
@@ -15,6 +16,8 @@ import com.example.model.Result;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class AstroDataService {
+
+	private static final Logger logger = Logger.getLogger(AstroDataService.class.getName());
 
 	// http://open-notify.org/Open-Notify-API/People-In-Space/
 	private static final String API_URL = "http://api.open-notify.org/astros.json";
@@ -29,6 +32,7 @@ public class AstroDataService {
 	}
 
 	public Result fetchAndProcessData() {
+		logger.info("Fetching astro data from API...");
 		try {
 			HttpRequest request = HttpRequest.newBuilder()
 					.uri(URI.create(API_URL))
@@ -37,10 +41,12 @@ public class AstroDataService {
 
 			HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
 
-			if(response.statusCode() != 200) {				
+			if(response.statusCode() != 200) {	
+				logger.info(() -> "Failed to fetch data. HTTP status code: " + response.statusCode());			
 				return new Result.Failure("Failed to fetch data. HTTP status code: " + response.statusCode());
 			}
 			AstroResponse astroResponse = objMapper.readValue(response.body(), AstroResponse.class);
+			logger.info("Data fetched successfully.");
 			Map<String, List<String>> astronautsByCraft = astroResponse.people().stream()
 						.collect(Collectors.groupingBy(Astronaut::craft,
 								Collectors.mapping(Astronaut::name, Collectors.toList())));
