@@ -10,7 +10,7 @@
     </parent>
 
     <groupId>com.example</groupId>
-    <artifactId>using-opp</artifactId>
+    <artifactId>opp-ugly-solution</artifactId>
     <version>1.0-SNAPSHOT</version>
 
     <properties>

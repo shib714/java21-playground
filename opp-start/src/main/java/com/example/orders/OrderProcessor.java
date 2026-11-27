@@ -3,7 +3,8 @@ package com.example.orders;
 import com.example.payments.PaymentMethod;
 
 public class OrderProcessor {
-    //loose coupling makes code easier to test and to extend
+
+        //loose coupling makes code easier to test and to extend
     //DIP: A concrete class should not depend on another concrete class,
     //instead both should depend on an interface or abstraction.
 
@@ -22,3 +23,5 @@ public class OrderProcessor {
         //... do more work
     }
 }
+    
+
