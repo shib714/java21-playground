@@ -31,6 +31,7 @@
         <module>dop-demo</module>
         <module>opp-start</module>
         <module>opp-ugly-solution</module>
+        <module>functional-style-programing</module>
         <!--
         <module>concurrency</module>
         <module>common</module>

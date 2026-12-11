@@ -1,32 +1,37 @@
 
-# OOP vs. DOP: Which One to Choose?
+A method reference is shorthand for a lambda that calls an existing method. It **doesn’t call the method immediately**; it supplies an implementation for a functional interface’s abstract method.
 
-This repository contains examples based on Venkat Subramaniam's presentation,
-**["OOP vs. DOP: Which One to Choose?"](https://www.youtube.com/watch?v=jfgheGxw8lc)**.
+### The rules
 
-## Overview
+1. **There must be a functional-interface target.**  
+   A functional interface has exactly one abstract method, after inherited methods are considered. It may also have `default` or `static` methods. The target type tells Java what the method reference needs to implement.
 
-Object-oriented programming gives us polymorphism, inheritance, and extensible
-object hierarchies. These tools are valuable, but they are not always the best
-fit. Data-oriented programming (DOP) offers an alternative that can make certain
-domain problems simpler and easier to understand.
+2. **The method’s parameters must fit the target method’s parameters.**  
+   They don’t have to be textually identical—Java can apply normal method-invocation conversions and infer types. For an *unbound instance method reference*, the first target parameter becomes the receiver object.
 
-The examples demonstrate how to recognize when a class hierarchy is becoming
-unnecessary and how Java features such as sealed types, records, and pattern
-matching can support a data-oriented design.
+3. **The return types must be compatible.**  
+   If the target expects a value, the referenced method must return a compatible value. If the target returns `void`, the referenced method can return `void` or a value that is simply discarded.
 
-## Example Projects
+4. **Overloads must be resolvable.**  
+   If several methods match, the target type and parameter types must let the compiler choose one.
 
-| Project | Description |
-| --- | --- |
-| [opp-start](opp-start/) | The starting point: a traditional object-oriented implementation. |
-| [opp-ugly-solution](opp-ugly-solution/) | An intermediate solution that illustrates the complexity of forcing OOP onto the problem. |
-| [dop-demo](dop-demo/) | The final data-oriented solution. |
+### Common forms
 
-Start with `opp-start`, compare it with `opp-ugly-solution`, and then review
-`dop-demo` to see how DOP provides a more concise and maintainable approach.
+```java
+// Static method: (int, int) -> int
+Calculator add = MathOperation::add;
+// Equivalent: (a, b) -> MathOperation.add(a, b)
 
-## Additional Module
+// Bound instance method: String -> void
+Consumer<String> print = System.out::println;
+// Equivalent: s -> System.out.println(s)
 
-The [java21-features](java21-features/) module contains examples of Java 21
-features used throughout the playground.
+// Unbound instance method: String -> String
+Function<String, String> uppercase = String::toUpperCase;
+// Equivalent: s -> s.toUpperCase()
+
+// Constructor: char[] -> String
+Function<char[], String> createString = String::new;
+```
+
+The earlier expression `s -> System.out::println` doesn’t work because the outer lambda’s body is another method reference, not a call to `println`. Use either `System.out::println` directly or `s -> System.out.println(s)`.
