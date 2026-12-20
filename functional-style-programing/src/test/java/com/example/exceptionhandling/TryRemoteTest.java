@@ -39,6 +39,7 @@ class TryRemoteTest {
                 });
 
         assertSame(cause, result.getError());
-        assertThrows(IllegalStateException.class, result::getResult);
+        var exception = assertThrows(RuntimeException.class, result::getResult);
+        assertEquals("Invalid invocation", exception.getMessage());
     }
 }
