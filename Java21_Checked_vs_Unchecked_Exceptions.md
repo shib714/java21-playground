@@ -1,6 +1,6 @@
 # Checked vs. Unchecked Exceptions in Java 21
 
-Shib, in Java 21, the recommended approach is to **choose checked or unchecked exceptions based on whether the caller is expected to handle the failure**, rather than simply choosing whichever requires less code.
+In Java 21, the recommended approach is to **choose checked or unchecked exceptions based on whether the caller is expected to handle the failure**, rather than simply choosing whichever requires less code.
 
 A useful guideline from *Effective Java* is:
 
