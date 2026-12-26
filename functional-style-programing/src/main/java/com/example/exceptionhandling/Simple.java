@@ -6,7 +6,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Scanner;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 //Exception Handling in Functional and Reactive Programming
@@ -33,7 +32,7 @@ public class Simple {
                 return status.asText();
                 // way too lazy to do the real work to get the data
             }
-        } catch (JsonProcessingException | IllegalStateException ex) {
+        } catch (Exception ex) {
             throw new RuntimeException(ex);
         }
     }
