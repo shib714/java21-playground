@@ -1,7 +1,7 @@
 # Functional Programing in java
 # Lession 1: Functional Interfaces & Lambdas
 
-This tutorial follows the examples in functional-style-programing (src/main/java/com/example/lession1). It builds from a small functional interface to anonymous-class and lambda implementations, explains how the compiler and JVM use a lambda, and finishes by composing operations.
+This tutorial follows the examples in `functional-style-programing/src/main/java/com/example/lesson1`. It builds from a small functional interface to anonymous-class and lambda implementations, explains how the compiler and JVM use a lambda, and finishes by composing operations.
 
 ## 1. Define a functional interface
 
@@ -268,3 +268,5 @@ public class Simple {
 3. An anonymous class and a lambda can provide the same behavior, with different amounts of syntax.
 4. Callers can invoke behavior through the interface without knowing its implementation form.
 5. Composition combines existing behaviors; here `(a + b) * b` is built from addition and multiplication.
+
+Continue with [Lesson 2: Higher-Order Functions](./Higher_Order_Functions.md) to see how a method can accept a lambda as an argument.
