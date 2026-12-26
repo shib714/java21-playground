@@ -1,7 +1,7 @@
 # Functional Programing in java
-# Lession 1
+# Lession 1: Functional Interfaces & Lambdas
 
-This tutorial follows the examples in `com.example.lesson1.Simple`. It builds from a small functional interface to anonymous-class and lambda implementations, explains how the compiler and JVM use a lambda, and finishes by composing operations.
+This tutorial follows the examples in functional-style-programing (src/main/java/com/example/lession1). It builds from a small functional interface to anonymous-class and lambda implementations, explains how the compiler and JVM use a lambda, and finishes by composing operations.
 
 ## 1. Define a functional interface
 
